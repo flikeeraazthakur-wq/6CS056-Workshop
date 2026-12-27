@@ -1,17 +1,16 @@
-@extends('layouts.app')
-
-@section('title', 'Student Details')
-
-@section('content')
+<x-layouts.app title="Student Details">
     <h1>Student Details</h1>
-    <dl>
-        <dt>ID</dt><dd>{{ $student->id }}</dd>
-        <dt>Name</dt><dd>{{ $student->name }}</dd>
-        <dt>Email</dt><dd>{{ $student->email }}</dd>
-        <dt>Phone</dt><dd>{{ $student->phone }}</dd>
-        <dt>Address</dt><dd>{{ $student->address ?? 'Not provided' }}</dd>
-        <dt>Date of birth</dt><dd>{{ $student->date_of_birth?->format('Y-m-d') ?? 'Not provided' }}</dd>
+    <dl class="details">
+        <div><dt>ID</dt><dd>{{ $student->id }}</dd></div>
+        <div><dt>Name</dt><dd>{{ $student->name }}</dd></div>
+        <div><dt>Email</dt><dd>{{ $student->email }}</dd></div>
+        <div><dt>Phone</dt><dd>{{ $student->phone }}</dd></div>
+        <div><dt>Address</dt><dd>{{ $student->address ?? 'Not provided' }}</dd></div>
+        <div><dt>Date of birth</dt><dd>{{ $student->date_of_birth?->format('Y-m-d') ?? 'Not provided' }}</dd></div>
+        <div><dt>Age</dt><dd>{{ $student->age ?? 'Not available' }}</dd></div>
     </dl>
-    <p><a href="{{ route('students.edit', $student) }}">Edit Student</a></p>
-    <p><a href="{{ route('students.index') }}">Back to Students</a></p>
-@endsection
+    <div class="form-actions">
+        <a class="button" href="{{ route('students.edit', $student) }}">Edit Student</a>
+        <a class="button button-secondary" href="{{ route('students.index') }}">Back to Students</a>
+    </div>
+</x-layouts.app>
