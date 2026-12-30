@@ -31,6 +31,8 @@ main.container { flex: 1; padding-block: 32px 48px; }
 .nav-links { display: flex; gap: 8px; }
 .nav-links a { color: var(--ink); padding: 9px 12px; border-radius: 6px; text-decoration: none; }
 .nav-links a:hover, .nav-links a.active { color: #fff; background: var(--primary); }
+.nav-button { border: 0; background: transparent; color: var(--ink); padding: 9px 12px; border-radius: 6px; font: inherit; cursor: pointer; }
+.nav-button:hover { color: #fff; background: var(--primary); }
 
 h1 { margin-top: 0; }
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }

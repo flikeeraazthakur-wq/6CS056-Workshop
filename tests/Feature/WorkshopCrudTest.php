@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,6 +14,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_crud_and_form_validation(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->get('/')->assertRedirect(route('students.index'));
         $this->get(route('students.create'))
             ->assertOk()
@@ -54,6 +57,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_duplicate_emails_and_old_input_are_validated(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $first = Student::create([
             'name' => 'First Student',
             'email' => 'first@example.test',
@@ -100,6 +105,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_course_crud_and_validation(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->get(route('courses.create'))
             ->assertOk()
             ->assertSee('name="_token"', false);
