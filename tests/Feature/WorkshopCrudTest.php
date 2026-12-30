@@ -35,7 +35,13 @@ class WorkshopCrudTest extends TestCase
 
         $student = Student::query()->where('email', $studentData['email'])->firstOrFail();
         $this->assertDatabaseHas('students', ['id' => $student->id, 'name' => 'Asha Patel']);
-        $this->get(route('students.index'))->assertOk()->assertSee('Asha Patel');
+        $this->get(route('students.index'))
+            ->assertOk()
+            ->assertViewMissing('students')
+            ->assertSee('id="student-table-body"', false);
+        $this->getJson(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['name' => 'Asha Patel']);
         $this->get(route('students.show', $student))->assertOk()->assertSee('12 King Street');
         $this->get(route('students.edit', $student))
             ->assertOk()
