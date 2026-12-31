@@ -1,21 +1,29 @@
 <x-layouts.app title="Login">
-    <h1>Login</h1>
+    <section class="mx-auto flex min-h-[65vh] w-full max-w-md flex-col justify-center py-8">
+        <h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Login</h1>
 
-    @if ($errors->any())
-        <div class="validation-summary" role="alert">
-            <strong>Please correct the following errors:</strong>
-        </div>
-    @endif
+        @if ($errors->any())
+            <div class="mb-5 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert">
+                <strong>Please correct the following errors:</strong>
+            </div>
+        @endif
 
-    <form class="form" method="POST" action="{{ route('login') }}">
-        @csrf
+        <form class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-7" method="POST" action="{{ route('login') }}">
+            @csrf
 
-        <x-form-input name="email" label="Email" type="email" />
-        <x-form-input name="password" label="Password" type="password" />
+            <x-form-input name="email" label="Email" type="email" autocomplete="email" />
+            <x-form-input name="password" label="Password" type="password" autocomplete="current-password" />
 
-        <div class="form-actions">
-            <button type="submit" class="button">Login</button>
-            <a class="button button-secondary" href="{{ route('register') }}">Register</a>
-        </div>
-    </form>
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <button
+                    type="submit"
+                    class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
+                >Login</button>
+                <a
+                    class="text-center text-sm font-medium text-blue-700 underline-offset-4 hover:text-blue-900 hover:underline sm:px-2"
+                    href="{{ route('register') }}"
+                >Create an account</a>
+            </div>
+        </form>
+    </section>
 </x-layouts.app>

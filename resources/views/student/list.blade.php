@@ -1,28 +1,35 @@
 <x-layouts.app title="Students">
-    <div class="page-header">
-        <h1>Students</h1>
-        <a class="button" href="{{ route('students.create') }}">Create Student</a>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">Browse, search, and manage institute students.</p>
+        </div>
+        <a
+            class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
+            href="{{ route('students.create') }}"
+        >Add Student</a>
     </div>
 
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div class="mb-5">
+        <label for="student-search" class="mb-1.5 block text-sm font-medium text-gray-700">Search Students</label>
         <input
             type="search"
             id="student-search"
             placeholder="Search students..."
             autocomplete="off"
+            class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
         >
     </div>
 
-    <div class="table-wrap">
-        <table>
-            <thead>
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+        <table class="w-full min-w-[640px] divide-y divide-gray-200 text-left text-sm">
+            <thead class="bg-gray-50">
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">ID</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Name</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Email</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Phone</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody id="student-table-body" aria-live="polite">
@@ -30,12 +37,22 @@
         </table>
     </div>
 
-    <div id="student-pagination" class="pagination-controls" aria-label="Student pages">
-        <button type="button" id="student-previous" class="button button-secondary" disabled>
+    <div id="student-pagination" class="mt-5 flex items-center justify-center gap-4" aria-label="Student pages">
+        <button
+            type="button"
+            id="student-previous"
+            class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled
+        >
             Previous
         </button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="button button-secondary" disabled>
+        <span id="student-page" class="min-w-16 text-center text-sm font-medium text-gray-700">Page 1</span>
+        <button
+            type="button"
+            id="student-next"
+            class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled
+        >
             Next
         </button>
     </div>
@@ -82,8 +99,10 @@
                 const tableBody = document.querySelector('#student-table-body');
                 tableBody.replaceChildren();
                 const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100';
                 const cell = document.createElement('td');
                 cell.colSpan = 5;
+                cell.className = 'px-4 py-8 text-center text-sm text-gray-500';
                 cell.textContent = 'Unable to load students. Please try again.';
                 row.append(cell);
                 tableBody.append(row);
@@ -96,8 +115,10 @@
 
             if (data.students.length === 0) {
                 const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100';
                 const cell = document.createElement('td');
                 cell.colSpan = 5;
+                cell.className = 'px-4 py-8 text-center text-sm text-gray-500';
                 cell.textContent = 'No students found.';
                 row.append(cell);
                 tableBody.append(row);
@@ -106,21 +127,25 @@
 
             data.students.forEach(student => {
                 const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 transition hover:bg-gray-50';
                 [student.id, student.name, student.email, student.phone].forEach(value => {
                     const cell = document.createElement('td');
+                    cell.className = 'whitespace-nowrap px-4 py-3 text-gray-700';
                     cell.textContent = String(value ?? '');
                     row.append(cell);
                 });
 
                 const actionsCell = document.createElement('td');
+                actionsCell.className = 'whitespace-nowrap px-4 py-3';
                 const actions = document.createElement('div');
-                actions.className = 'actions';
+                actions.className = 'flex items-center gap-3';
 
                 [
                     ['View', `/students/${encodeURIComponent(student.id)}`],
                     ['Edit', `/students/${encodeURIComponent(student.id)}/edit`],
                 ].forEach(([label, href]) => {
                     const link = document.createElement('a');
+                    link.className = 'text-sm font-medium text-blue-700 hover:text-blue-900 hover:underline';
                     link.textContent = label;
                     link.href = href;
                     actions.append(link);
@@ -129,7 +154,7 @@
                 const form = document.createElement('form');
                 form.action = `/students/${encodeURIComponent(student.id)}`;
                 form.method = 'POST';
-                form.className = 'inline-form';
+                form.className = 'inline-flex';
                 form.addEventListener('submit', event => {
                     if (!confirm('Delete this student?')) {
                         event.preventDefault();
@@ -145,7 +170,7 @@
                 methodInput.value = 'DELETE';
                 const button = document.createElement('button');
                 button.type = 'submit';
-                button.className = 'button button-danger';
+                button.className = 'inline-flex items-center justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600';
                 button.textContent = 'Delete';
                 form.append(csrfInput, methodInput, button);
                 actions.append(form);
